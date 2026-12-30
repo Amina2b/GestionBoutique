@@ -1,1 +1,16 @@
-﻿
+﻿name: Alerte GestionBoutique
+on: [push]
+
+jobs:
+  verification:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Installer les dependances
+        run: pip install -r requirements.txt
+      - name: Verifier le projet Django
+        run: python manage.py check
