@@ -14,8 +14,5 @@ jobs:
         run: pip install -r requirements.txt
       - name: Verifier le projet Django
         run: python manage.py check
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with: 
-        background: python-version: '3.12' # ou '3.13' / '3.14'
+     
 
